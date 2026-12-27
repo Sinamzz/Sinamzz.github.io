@@ -19,11 +19,13 @@ if (remaining <= 0) {
 const before = fs.readFileSync('index.html', 'utf8');
 const after = before
   .replace(/(<meta name="description" content=")[^"]*(">)/, `$1${description}$2`)
-  .replace(/(<meta property="og:description" content=")[^"]*(">)/, `$1${description}$2`);
+  .replace(/(<meta property="og:description" content=")[^"]*(">)/, `$1${description}$2`)
+  .replace(/(<meta name="twitter:description" content=")[^"]*(">)/, `$1${description}$2`)
+  .replace(/og-image\.png\?d=\d+/g, `og-image.png?d=${days}`);
 
 if (after === before) {
-  console.log(`Description already up to date: ${description}`);
+  console.log(`Meta already up to date: ${description}`);
 } else {
   fs.writeFileSync('index.html', after, 'utf8');
-  console.log(`Description updated: ${description}`);
+  console.log(`Meta updated: ${description} (d=${days})`);
 }
